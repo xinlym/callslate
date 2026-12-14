@@ -12,10 +12,10 @@ plugins {
 // 默认使用仓库里的版本号；打 tag 发布时由 CI 通过 -PversionName/-PversionCode 覆盖。
 val appVersionName = providers.gradleProperty("versionName").orNull
     ?: providers.environmentVariable("VERSION_NAME").orNull
-    ?: "3.0.0"
+    ?: "3.0.3"
 val appVersionCode = (providers.gradleProperty("versionCode").orNull
     ?: providers.environmentVariable("VERSION_CODE").orNull)?.toIntOrNull()
-    ?: 3
+    ?: 6
 
 // 签名信息优先读环境变量（CI），其次读项目根目录的 keystore.properties（本地）。
 val keystoreProperties = Properties().apply {
@@ -96,6 +96,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 
     testOptions {
@@ -140,10 +141,6 @@ dependencies {
     implementation(libs.androidx.material3)
     implementation(libs.threetenabp)
 
-    // 网络请求依赖
-    implementation(libs.retrofit)
-    implementation(libs.converter.gson)
-    implementation(libs.logging.interceptor)
     implementation(libs.androidx.junit.ktx)
 
     coreLibraryDesugaring(libs.desugar.jdk.libs)

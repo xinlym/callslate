@@ -56,16 +56,6 @@ enum class CallType(
         displayName = "呼出未接通",
         requiresDuration = false,
         defaultDuration = 0
-    ),
-    
-    /**
-     * vivo设备呼出未接通（type=2）
-     */
-    VIVO_OUTGOING_UNANSWERED(
-        value = 2,
-        displayName = "呼出未接通(vivo)",
-        requiresDuration = false,
-        defaultDuration = 0
     );
     
     companion object {
@@ -116,7 +106,7 @@ enum class CallType(
         return when (this) {
             OUTGOING, INCOMING -> duration > 0
             MISSED -> duration >= 0  // 未接来电可以有响铃时长
-            REJECTED, OUTGOING_UNANSWERED, VIVO_OUTGOING_UNANSWERED -> duration == 0  // 拒接和呼出未接通必须为0
+            REJECTED, OUTGOING_UNANSWERED -> duration == 0  // 拒接和呼出未接通必须为0
         }
     }
 

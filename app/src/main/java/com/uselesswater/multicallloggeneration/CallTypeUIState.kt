@@ -98,11 +98,10 @@ data class CallTypeUIState(
         return validateCustomDuration()
     }
     
-    /**
-     * 计算最终通话时长
-     * 防御性编程：根据时间范围和类型计算合适的时长
-     */
-    fun calculateFinalDuration(selectedRange: TimeRange): Int {
+    /** 计算本条记录占用的时间；未接来电只占用响铃时间。 */
+    fun calculateFinalDuration(selectedRange: TimeRange, ringDuration: Int): Int {
+        if (selectedCallType == CallType.MISSED) return ringDuration
+        if (!selectedCallType.requiresDuration) return 0
         return if (selectedTimeRangeIndex == 3) {
             // 自定义时长范围，确保边界值安全
             val safeMax = minOf(customMaxDuration, Int.MAX_VALUE - 1)

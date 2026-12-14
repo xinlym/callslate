@@ -14,6 +14,17 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [24])
 class CallLogGeneratorTest {
+    @Test
+    fun writesVerifiedVendorMarkerAlongsideOpaquePhoneAccount() {
+        val phone = PhoneAccountFields("account-token", "phone/Service")
+        val account = SimAccount(SimEntry(0, 17), phone, markers = listOf(SimMarker("simid", 42), SimMarker("slot_index", 0)))
+        val values = ContentValues()
+        account.putInto(values)
+        assertEquals("account-token", values.getAsString(CallLog.Calls.PHONE_ACCOUNT_ID))
+        assertEquals("phone/Service", values.getAsString(CallLog.Calls.PHONE_ACCOUNT_COMPONENT_NAME))
+        assertEquals(42, values.getAsInteger("simid"))
+        assertEquals(0, values.getAsInteger("slot_index"))
+    }
 
     @Test
     fun testCreateOutgoingCall() {
@@ -138,69 +149,45 @@ class CallLogGeneratorTest {
     @Test
     fun testCreateOutgoingUnanswered() {
         val values = ContentValues()
-        val ringDuration = 8 // 8秒响铃时长
-        
-        CallLogGenerator.createOutgoingUnanswered(values, ringDuration)
-        
-        // 验证通话类型（根据设备类型不同）
-        val callType = values.getAsInteger(CallLog.Calls.TYPE)
-        if (CallLogGenerator.isVivoDevice()) {
-            // vivo设备应该返回type=2
-            assertEquals("vivo设备的呼出未接通类型应该是2", 2, callType)
-        } else {
-            // 其他设备应该返回type=1（呼出电话）
-            assertEquals("非vivo设备的呼出未接通类型应该是1", Constants.CALL_TYPE_OUTGOING, callType)
-        }
-        
-        // 验证通话时长为0
-        val duration = values.getAsInteger(CallLog.Calls.DURATION)
-        assertEquals("呼出未接通的通话时长应该为0", 0, duration)
+
+        CallLogGenerator.createOutgoingUnanswered(values)
+
+        assertEquals(CallLog.Calls.OUTGOING_TYPE, values.getAsInteger(CallLog.Calls.TYPE))
+        assertEquals(0, values.getAsInteger(CallLog.Calls.DURATION))
     }
-    
+
     @Test
     fun testCreateCallByTypeOutgoingUnanswered() {
         val values = ContentValues()
-        val ringDuration = 5
-        
-        CallLogGenerator.createCallByType(values, Constants.CALL_TYPE_OUTGOING_UNANSWERED, 0, ringDuration, null)
-        
-        // 验证通话类型（根据设备类型不同）
-        val callType = values.getAsInteger(CallLog.Calls.TYPE)
-        if (CallLogGenerator.isVivoDevice()) {
-            // vivo设备应该返回type=2
-            assertEquals("vivo设备的呼出未接通类型应该是2", 2, callType)
-        } else {
-            // 其他设备应该返回type=1（呼出电话）
-            assertEquals("非vivo设备的呼出未接通类型应该是1", Constants.CALL_TYPE_OUTGOING, callType)
-        }
-        
-        // 验证通话时长为0
-        val duration = values.getAsInteger(CallLog.Calls.DURATION)
-        assertEquals("呼出未接通的通话时长应该为0", 0, duration)
+
+        CallLogGenerator.createCallByType(values, Constants.CALL_TYPE_OUTGOING_UNANSWERED, 0, ringDuration = 5)
+
+        assertEquals(CallLog.Calls.OUTGOING_TYPE, values.getAsInteger(CallLog.Calls.TYPE))
+        assertEquals(0, values.getAsInteger(CallLog.Calls.DURATION))
     }
-    
+
     @Test
-    fun testGetCallTypeNameForOutgoingUnanswered() {
-        val typeName = CallLogGenerator.getCallTypeName(Constants.CALL_TYPE_OUTGOING_UNANSWERED)
-        assertEquals("呼出未接通类型名称应该正确", "呼出未接通", typeName)
+    fun testSingleOutgoingUnansweredOption() {
+        val options = CallType.getAllOptions().filter { it.first.startsWith("呼出未接通") }
+        assertEquals(listOf("呼出未接通" to Constants.CALL_TYPE_OUTGOING_UNANSWERED), options)
+        assertEquals("呼出未接通", CallLogGenerator.getCallTypeName(Constants.CALL_TYPE_OUTGOING_UNANSWERED))
     }
-    
+
     @Test
-    fun testCreateCallByTypeVivoOutgoingUnanswered() {
-        val values = ContentValues()
-        val ringDuration = 3
-        
-        CallLogGenerator.createCallByType(values, Constants.CALL_TYPE_VIVO_OUTGOING_UNANSWERED, 0, ringDuration, null)
-        
-        // 验证通话类型应该是2（vivo专用）
-        val callType = values.getAsInteger(CallLog.Calls.TYPE)
-        assertEquals("vivo专用呼出未接通类型应该是2", Constants.CALL_TYPE_VIVO_OUTGOING_UNANSWERED, callType)
-        
-        // 验证通话时长为0
-        val duration = values.getAsInteger(CallLog.Calls.DURATION)
-        assertEquals("vivo呼出未接通的通话时长应该为0", 0, duration)
+    fun testSwitchingToUnansweredClearsOutgoingDuration() {
+        val answered = ContentValues()
+        val unanswered = ContentValues()
+
+        CallLogGenerator.createCallByType(answered, CallType.OUTGOING, duration = 25)
+        CallLogGenerator.createCallByType(unanswered, CallType.OUTGOING_UNANSWERED, duration = 25)
+
+        assertEquals(CallLog.Calls.OUTGOING_TYPE, answered.getAsInteger(CallLog.Calls.TYPE))
+        assertEquals(25, answered.getAsInteger(CallLog.Calls.DURATION))
+        assertEquals(CallLog.Calls.OUTGOING_TYPE, unanswered.getAsInteger(CallLog.Calls.TYPE))
+        assertEquals(0, unanswered.getAsInteger(CallLog.Calls.DURATION))
     }
-@Test
+
+    @Test
     fun testSamsungTimestampCalculationForRejectedCall() {
         val values = ContentValues()
         val ringDuration = 10 // 10秒响铃时长

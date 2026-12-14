@@ -49,23 +49,9 @@ object CallLogGenerator {
         }
     }
     
-    /**
-     * 创建呼出未接通记录（根据设备类型适配）
-     * vivo设备：type=2, duration=0
-     * 其他设备：type=1, duration=0（通过duration=0来区分呼出未接和呼出已接）
-     */
-    fun createOutgoingUnanswered(values: ContentValues, ringDuration: Int = Constants.DEFAULT_RING_DURATION) {
-        if (isVivoDevice()) {
-            // vivo设备使用type=2表示呼出未接通
-            values.put(CallLog.Calls.TYPE, 2)
-            Log.d(TAG, "vivo设备：创建呼出未接通记录，type=2, duration=0")
-        } else {
-            // 其他设备使用type=1，通过duration=0来区分呼出未接和呼出已接
-            values.put(CallLog.Calls.TYPE, Constants.CALL_TYPE_OUTGOING)
-            Log.d(TAG, "非vivo设备：创建呼出未接通记录，type=1, duration=0（通过duration=0区分）")
-        }
-        values.put(CallLog.Calls.DURATION, 0) // 呼出未接通duration为0
-        Log.d(TAG, "创建呼出未接通记录，响铃时长: ${ringDuration}秒")
+    /** 呼出未接通统一写为 0 秒呼出，响铃时间不计入通话时长。 */
+    fun createOutgoingUnanswered(values: ContentValues) {
+        createOutgoingCall(values, duration = 0)
     }
     
     /**
@@ -131,13 +117,7 @@ object CallLogGenerator {
             CallType.INCOMING -> createIncomingCall(values, finalDuration, true, finalRingDuration, context)
             CallType.MISSED -> createIncomingCall(values, finalDuration, false, finalRingDuration, context)
             CallType.REJECTED -> createRejectedCall(values, finalRingDuration, context)
-            CallType.OUTGOING_UNANSWERED -> createOutgoingUnanswered(values, finalRingDuration)
-            CallType.VIVO_OUTGOING_UNANSWERED -> {
-                // vivo设备专用的呼出未接通类型，直接设置type=2
-                values.put(CallLog.Calls.TYPE, Constants.CALL_TYPE_VIVO_OUTGOING_UNANSWERED)
-                values.put(CallLog.Calls.DURATION, 0)
-                Log.d(TAG, "创建vivo设备呼出未接通记录，type=2, duration=0")
-            }
+            CallType.OUTGOING_UNANSWERED -> createOutgoingUnanswered(values)
         }
     }
     
@@ -978,12 +958,4 @@ object CallLogGenerator {
     private fun isOppoDevice(): Boolean {
         return android.os.Build.MANUFACTURER.lowercase() == "oppo"
     }
-    
-    /**
-     * 检查当前设备是否为vivo设备
-     */
-    fun isVivoDevice(): Boolean {
-        return android.os.Build.MANUFACTURER.lowercase() == "vivo"
-    }
-    
 }
