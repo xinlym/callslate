@@ -9,8 +9,8 @@ CallSlate 是一个单模块 Android 项目，界面使用 Kotlin 和 Jetpack Co
 3. 用有仓库访问权限的 GitHub 账号克隆代码：
 
 ```sh
-git clone https://github.com/xinlym/callslate-android.git
-cd callslate-android
+git clone https://github.com/xinlym/callslate.git
+cd callslate
 ```
 
 在 Android Studio 中打开包含 `settings.gradle.kts` 的根目录并同步。如果只使用命令行，设置 `ANDROID_HOME` 指向 SDK，或在根目录的 `local.properties` 中设置 `sdk.dir`。首次构建需要联网下载 Gradle 和依赖，仓库自带 Gradle Wrapper，无须另装 Gradle。

@@ -47,7 +47,7 @@
 
 ## 获取和构建
 
-支持 Android 5.1（API 22）及以上。仓库成员可以在 [Android CI](https://github.com/xinlym/callslate-android/actions/workflows/ci.yml) 的成功运行页面下载 `debug-apk`，也可以用 JDK 17 和 Android SDK 36 在本地构建。覆盖安装需要应用 ID 和签名一致，换构建环境前请先看[版本和签名](docs/development.md#版本和签名)。
+支持 Android 5.1（API 22）及以上。仓库成员可以在 [Android CI](https://github.com/xinlym/callslate/actions/workflows/ci.yml) 的成功运行页面下载 `debug-apk`，也可以用 JDK 17 和 Android SDK 36 在本地构建。覆盖安装需要应用 ID 和签名一致，换构建环境前请先看[版本和签名](docs/development.md#版本和签名)。
 
 ## 来源与许可
 
