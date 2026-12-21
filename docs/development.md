@@ -6,7 +6,7 @@ CallSlate 是一个单模块 Android 项目，界面使用 Kotlin 和 Jetpack Co
 
 1. 安装 Git 和 JDK 17。命令行的 `JAVA_HOME` 和 Android Studio 的 Gradle JDK 都选用 JDK 17。
 2. 在 SDK Manager 安装 Android SDK Platform 36、Build-Tools 35.0.0 和 Platform-Tools。项目的 `minSdk` 是 22（Android 5.1），`targetSdk` 是 34。
-3. 用有仓库访问权限的 GitHub 账号克隆代码：
+3. 克隆公开仓库并进入项目目录：
 
 ```sh
 git clone https://github.com/xinlym/callslate.git

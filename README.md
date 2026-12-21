@@ -4,6 +4,10 @@
 
 # CallSlate
 
+**[下载 CallSlate 3.0.4 正式版 APK](https://github.com/xinlym/callslate/releases/download/3.0.4/CallSlate-v3.0.4.apk)** · [最新版本与校验文件](https://github.com/xinlym/callslate/releases/latest)
+
+支持 Android 5.1 及以上。用手机打开下载链接，下载完成后点开 `.apk` 安装即可。无需登录 GitHub，也无需下载源码或解压文件。
+
 在 Android 测试机上准备一批通话记录，用来检查电话应用的列表、详情和双卡显示。CallSlate 按输入顺序安排时间，你可以先看预览，再决定是否写入系统通话记录。整个过程不会拨打电话。
 
 [开发指南](docs/development.md) · [选卡与故障排查](docs/troubleshooting.md) · [版本记录](UPDATE_NOTES.md)
@@ -45,9 +49,11 @@
 
 应用只新增记录，不编辑或删除已有通话。写入按条进行，中途停止时已成功的记录会保留。若提示部分成功，先对照系统电话，再补剩下的号码。遇到权限受限、选卡失败或小米手机没显示卡标，参见[故障排查](docs/troubleshooting.md)。
 
-## 获取和构建
+## 安装与升级
 
-支持 Android 5.1（API 22）及以上。仓库成员可以在 [Android CI](https://github.com/xinlym/callslate/actions/workflows/ci.yml) 的成功运行页面下载 `debug-apk`，也可以用 JDK 17 和 Android SDK 36 在本地构建。覆盖安装需要应用 ID 和签名一致，换构建环境前请先看[版本和签名](docs/development.md#版本和签名)。
+日常使用请到 [Releases](https://github.com/xinlym/callslate/releases/latest) 下载以 `.apk` 结尾的文件。`.sha256` 用于校验下载内容，`Source code` 是源码压缩包。
+
+正式版和带 `-debug` 后缀的调试版可以同时安装，两者的设置各自保存。首次从调试版换到正式版时，请重新授予权限并检查通话间隔和选卡设置。若手机已安装同包名、不同签名的其他版本，系统会提示签名冲突。开发者可参考[构建与签名说明](docs/development.md#版本和签名)。
 
 ## 来源与许可
 
