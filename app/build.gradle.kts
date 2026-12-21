@@ -12,10 +12,10 @@ plugins {
 // 默认使用仓库里的版本号；打 tag 发布时由 CI 通过 -PversionName/-PversionCode 覆盖。
 val appVersionName = providers.gradleProperty("versionName").orNull
     ?: providers.environmentVariable("VERSION_NAME").orNull
-    ?: "3.0.3"
+    ?: "3.0.4"
 val appVersionCode = (providers.gradleProperty("versionCode").orNull
     ?: providers.environmentVariable("VERSION_CODE").orNull)?.toIntOrNull()
-    ?: 6
+    ?: 7
 
 // 签名信息优先读环境变量（CI），其次读项目根目录的 keystore.properties（本地）。
 val keystoreProperties = Properties().apply {
@@ -54,6 +54,7 @@ android {
         targetSdk = 34
         versionCode = appVersionCode
         versionName = appVersionName
+        buildConfigField("String", "APP_NAME", "\"${rootProject.name}\"")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -110,7 +111,7 @@ android {
         val variant = this
         val buildType = variant.buildType.name
         val versionName = variant.versionName
-        val appName = "CallLogGeneration"
+        val appName = rootProject.name
 
         // 获取当前时间
         val currentTime = SimpleDateFormat("yyyyMMdd_HHmm", Locale.getDefault()).format(Date())

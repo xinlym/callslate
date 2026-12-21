@@ -22,7 +22,7 @@ internal data class GenerationError(
             val device = listOfNotNull(Build.MANUFACTURER, Build.MODEL)
                 .filterNot { it.isBlank() || it.equals("unknown", ignoreCase = true) }
             if (device.isNotEmpty()) appendLine("设备：${device.joinToString(" ")}")
-            append("Android ${Build.VERSION.RELEASE} · 手记 ${BuildConfig.VERSION_NAME}")
+            append("Android ${Build.VERSION.RELEASE} · ${BuildConfig.APP_NAME} ${BuildConfig.VERSION_NAME}")
         }
         return ErrorReport(title, details, diagnostics, showSettings, if (allowUnspecified) batch else null,
             verified = code == "SIM_VERIFIED")

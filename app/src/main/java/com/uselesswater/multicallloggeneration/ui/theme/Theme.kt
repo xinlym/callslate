@@ -15,7 +15,7 @@ private val JournalShapes = Shapes(
 )
 
 @Composable
-fun CallLogGenerationTheme(
+fun CallSlateTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     content: @Composable () -> Unit
 ) {

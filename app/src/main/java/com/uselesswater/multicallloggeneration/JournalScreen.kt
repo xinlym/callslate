@@ -153,7 +153,9 @@ private fun JournalHeader() {
                     drawPath(flourish, Color(0xFFFFBE58).copy(alpha = .66f),
                         style = Stroke(5.dp.toPx(), cap = StrokeCap.Round))
                 },
-                style = MaterialTheme.typography.headlineLarge, letterSpacing = 2.sp, color = colors.onBackground)
+                style = MaterialTheme.typography.headlineLarge,
+                fontSize = if (compact) 26.sp else 32.sp,
+                color = colors.onBackground)
         }
         Box(Modifier.width(if (compact) 110.dp else 142.dp).height(94.dp), contentAlignment = Alignment.Center) {
             Canvas(Modifier.fillMaxSize()) {

@@ -16,13 +16,13 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.CallLogGeneration">
+        android:theme="@style/Theme.CallSlate">
         <activity
             android:name="com.uselesswater.multicallloggeneration.MainActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize"
             android:label="@string/app_name"
-            android:theme="@style/Theme.CallLogGeneration">
+            android:theme="@style/Theme.CallSlate">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 

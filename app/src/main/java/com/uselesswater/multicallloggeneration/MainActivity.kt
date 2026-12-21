@@ -26,7 +26,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.window.Dialog
 import androidx.core.content.ContextCompat
-import com.uselesswater.multicallloggeneration.ui.theme.CallLogGenerationTheme
+import com.uselesswater.multicallloggeneration.ui.theme.CallSlateTheme
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
@@ -65,7 +65,7 @@ class MainActivity : ComponentActivity() {
         }
 
         setContent {
-            CallLogGenerationTheme {
+            CallSlateTheme {
                 CallLogGeneratorApp(contentResolver, this::checkAndRequestPermissions)
             }
         }
@@ -361,7 +361,7 @@ fun CallLogGeneratorApp(contentResolver: ContentResolver, checkPermission: (Int,
                     context.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
                         Uri.fromParts("package", context.packageName, null)))
                 } catch (_: RuntimeException) {
-                    message = "请长按「手记」图标，进入「应用信息」检查权限"
+                    message = "请长按「${context.getString(R.string.app_name)}」图标，进入「应用信息」检查权限"
                 }
             })
         )
@@ -524,7 +524,7 @@ private suspend fun insertCalls(
 @Preview(showBackground = true)
 @Preview(uiMode = Configuration.UI_MODE_NIGHT_YES, showBackground = true)
 fun CallLogGeneratorAppPreview() {
-    CallLogGenerationTheme {
+    CallSlateTheme {
         CallLogGeneratorApp(contentResolver = LocalContext.current.contentResolver) { _, callback ->
             callback(true)
         }

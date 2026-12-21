@@ -1,6 +1,7 @@
 name: Release
 
-# 推送 vX.Y.Z tag 后：用 release 密钥签名打包，创建 GitHub Release，并在配置 GITEE_TOKEN 时同步到 Gitee。
+# 推送 vX.Y.Z tag 后：用 release 密钥签名打包，创建 GitHub Release。
+# 如需同步到 Gitee，请同时设置仓库变量 GITEE_OWNER、GITEE_REPO 和密钥 GITEE_TOKEN。
 # 也可以手动运行，填入一个已存在的 tag。
 #
 # 需要的仓库 Secrets（Settings > Secrets and variables > Actions）：
@@ -216,10 +217,11 @@ jobs:
           echo "Release: $url" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Publish Gitee Release
+        if: ${{ vars.GITEE_OWNER != '' && vars.GITEE_REPO != '' }}
         env:
           GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
-          GITEE_OWNER: uselesswater
-          GITEE_REPO: CallLogGeneration
+          GITEE_OWNER: ${{ vars.GITEE_OWNER }}
+          GITEE_REPO: ${{ vars.GITEE_REPO }}
           BODY_FILE: release-body.md
         run: |
           export TARGET_SHA="$(git rev-parse HEAD)"

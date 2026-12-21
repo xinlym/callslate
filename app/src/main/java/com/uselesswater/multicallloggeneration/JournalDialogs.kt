@@ -414,7 +414,7 @@ internal fun JournalAccountPicker(
             Text("请选一通你确定用 SIM $sim 接听或拨出的已接通电话。",
                 style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
             Spacer(Modifier.height(8.dp))
-            Text("请对照系统电话的卡标、时间和时长选择。写入并核对成功后，手记会在本机记住这张卡的账户。",
+            Text("请对照系统电话的卡标、时间和时长选择。写入并核对成功后，本机会记住这张卡的账户。",
                 color = colors.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
             Spacer(Modifier.height(16.dp))
             LazyColumn(
